@@ -15,16 +15,6 @@ export default function ResetPassword() {
 
     const [showLoader, setShowLoader] = useState(false);
 
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
     const intl = useIntl();
 
     // const emailRegexp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
@@ -70,6 +60,19 @@ export default function ResetPassword() {
 
             sessionStorage.setItem('userEmail', email);
             const response = await submitResetPasswordUserServer(userData);
+
+            if (response.status == false) {
+                closeLoaderFun();
+                const serverMessage = response.msg;
+                console.log('serverMessage:', serverMessage);
+
+                return setError(
+                    intl.formatMessage({
+                        id: `error.massage.${serverMessage}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                    })
+                );
+            }
 
             router.push('/login/resetpassword/verification');
 

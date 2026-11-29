@@ -15,16 +15,6 @@ export default function TwoFactorAuthVerification() {
 
     const [showLoader, setShowLoader] = useState(true);
 
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
     // const passwordRegexp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
     const router = useRouter();
@@ -60,10 +50,21 @@ export default function TwoFactorAuthVerification() {
             //console.log(obj);
 
             const response = await submitTwoFactorAuthVerificationServer(obj);
-            //console.log('Response:', response);
-            sessionStorage.setItem('session', response.sessionId);
 
-            location.pathname = '/account/twoFactorAuth';
+            if (response.msg != 'incorrectPassword') {
+                sessionStorage.setItem('session', response.sessionId);
+                location.pathname = '/account/twoFactorAuth';
+            } else {
+                closeLoaderFun();
+
+                setError(
+                    intl.formatMessage({
+                        id: `error.massage.${response.msg}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + response.msg,
+                    })
+                );
+            }
+
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             closeLoaderFun();

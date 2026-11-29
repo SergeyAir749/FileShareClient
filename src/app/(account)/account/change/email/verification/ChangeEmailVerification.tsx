@@ -24,16 +24,6 @@ export default function ChangeEmailVerification() {
 
     const intl = useIntl();
 
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
     const showLoaderFun = () => {
         setShowLoader(true);
     };
@@ -71,7 +61,20 @@ export default function ChangeEmailVerification() {
             const response = await submitChangeUserEmailVerifyServer(codeObj);
             //console.log('Response:', response);
 
-            location.pathname = '/account';
+            if (response.status == false) {
+                const serverMessage = response.msg;
+                console.log('serverMessage:', serverMessage);
+
+                return setError(
+                    intl.formatMessage({
+                        id: `error.massage.${serverMessage}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                    })
+                );
+            } else {
+                location.pathname = '/account';
+            }
+
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             closeLoaderFun();
@@ -95,7 +98,20 @@ export default function ChangeEmailVerification() {
             const response = await getТewСodeFunServer();
             //console.log('Response:', response);
 
-            setMessage(intl.formatMessage({ id: 'changeEmailVerification.message.getТewСode' }));
+            if (response.status == false) {
+                const serverMessage = response.msg;
+                console.log('serverMessage:', serverMessage);
+
+                return setError(
+                    intl.formatMessage({
+                        id: `error.massage.${serverMessage}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                    })
+                );
+            } else {
+                setMessage(intl.formatMessage({ id: 'changeEmailVerification.message.getТewСode' }));
+            }
+
             closeNewEmailCodLoaderFun();
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {

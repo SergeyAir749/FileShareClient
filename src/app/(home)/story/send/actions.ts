@@ -130,7 +130,7 @@ export const deleteSentFileServer = async (id: string, userWillReceiveId: string
 
     try {
         await axios.post(
-            fileApiUrl + '/api/files/send/delete/' + '000000000000000000',
+            fileApiUrl + '/api/files/send/delete/' + id,
             {
                 userWillReceiveId: userWillReceiveId,
             },

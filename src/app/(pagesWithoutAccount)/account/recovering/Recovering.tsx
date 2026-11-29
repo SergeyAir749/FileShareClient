@@ -25,16 +25,6 @@ export default function Recovering() {
 
     const apiUrl = process.env.NEXT_PUBLIC_SERVER_API_URL;
 
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
     const showLoaderFun = () => {
         setShowLoader(true);
     };
@@ -95,7 +85,7 @@ export default function Recovering() {
         } catch (error: any) {
             closeLoaderFun();
             const serverMessage = error.response.data.error || error.message;
-            console.log(error.message);
+            console.log(error);
 
             setError(
                 intl.formatMessage({

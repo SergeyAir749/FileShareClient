@@ -20,16 +20,6 @@ export default function SignupEmail() {
 
     const router = useRouter();
 
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
     const showLoaderFun = () => {
         setShowLoader(true);
     };
@@ -67,7 +57,20 @@ export default function SignupEmail() {
 
             const response = await submitVerifyEmailServer(codeObj);
 
-            location.pathname = '/sendfile';
+            if (response.status == false) {
+                const serverMessage = response.msg;
+                console.log('serverMessage:', serverMessage);
+
+                return setError(
+                    intl.formatMessage({
+                        id: `error.massage.${serverMessage}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                    })
+                );
+            } else {
+                location.pathname = '/sendfile';
+            }
+
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             closeLoaderFun();
@@ -90,8 +93,21 @@ export default function SignupEmail() {
 
             const response = await getТewСodeFunServer();
 
-            setMessage(intl.formatMessage({ id: 'signupEmail.message.getNewCode' }));
-            closeNewEmailCodLoaderFun();
+            if (response.status == false) {
+                const serverMessage = response.msg;
+                console.log('serverMessage:', serverMessage);
+
+                return setError(
+                    intl.formatMessage({
+                        id: `error.massage.${serverMessage}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                    })
+                );
+            } else {
+                setMessage(intl.formatMessage({ id: 'signupEmail.message.getNewCode' }));
+                closeNewEmailCodLoaderFun();
+            }
+
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             closeLoaderFun();

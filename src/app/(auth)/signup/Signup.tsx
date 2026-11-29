@@ -36,16 +36,6 @@ export default function Signup() {
     const apiUrl = process.env.NEXT_PUBLIC_SERVER_API_URL;
 
     useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
-    useEffect(() => {
         const isGuestFun = async () => {
             try {
                 const response = await isGuestFunServer();

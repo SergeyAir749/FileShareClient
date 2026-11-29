@@ -45,11 +45,11 @@ export default function Account() {
             text: intl.formatMessage({ id: 'account.accountSetting.link.change.password' }),
         },
         {
-            link: 'account/twoFactorAuth/verification',
+            link: 'account/twoFactorAuth',
             text: intl.formatMessage({ id: 'account.accountSetting.link.change.twoFactorAuth' }),
         },
         {
-            link: 'account/delete/verification',
+            link: 'account/delete',
             text: intl.formatMessage({ id: 'account.accountSetting.link.change.delete' }),
         },
     ];
@@ -116,6 +116,18 @@ export default function Account() {
                 );
 
                 const response = await upLoadAvatarServer(formData);
+
+                if (response.status == false) {
+                    const serverMessage = response.msg;
+                    console.log('serverMessage:', serverMessage);
+
+                    return setError(
+                        intl.formatMessage({
+                            id: `error.massage.${serverMessage}`,
+                            defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                        })
+                    );
+                }
 
                 //console.log(response);
                 closeAvatarFullViewPopUp();

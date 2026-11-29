@@ -25,15 +25,15 @@ export default function ChangeEmail() {
 
     const intl = useIntl();
 
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
+    // useEffect(() => {
+    //     if ( === 'complete') {
+    //         setShowLoader(false);
+    //         return;
+    //     } else {
+    //         setShowLoader(true);
+    //         return;
+    //     }
+    // }, []);
 
     const showLoaderFun = () => {
         setShowLoader(true);

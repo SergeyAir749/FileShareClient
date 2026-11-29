@@ -13,6 +13,7 @@ import { Loading } from '@/components/loader';
 
 export default function Login() {
     const [email, setEmail] = useState('');
+    const [isMobile, setIsMobile] = useState(false);
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
 
@@ -25,13 +26,8 @@ export default function Login() {
     const router = useRouter();
 
     useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
+        const isMobile = window.innerWidth < 770;
+        setIsMobile(isMobile);
     }, []);
 
     const validationInputEmail = (e: ChangeEvent<HTMLInputElement>) => {
@@ -195,9 +191,13 @@ export default function Login() {
                     </button>
 
                     <div className={style.formLinks}>
-                        <Link className={`${style.Link}`} href={'/login/QRCodeLoginGet'}>
-                            {intl.formatMessage({ id: 'login.link.byQRCode' })}
-                        </Link>
+                        {isMobile == false ? (
+                            <Link className={`${style.Link}`} href={'/login/QRCodeLoginGet'}>
+                                {intl.formatMessage({ id: 'login.link.byQRCode' })}
+                            </Link>
+                        ) : (
+                            <></>
+                        )}
                         <Link className={`${style.Link}`} href={'/signup'}>
                             {intl.formatMessage({ id: 'login.link.noAccountRegistration' })}
                         </Link>

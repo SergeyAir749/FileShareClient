@@ -2,11 +2,11 @@
 
 import axios from "axios";
 
-const apiUrl = process.env.NEXT_PUBLIC_SERVER_API_URL;
+const soketUrl = process.env.NEXT_PUBLIC_SERVER_SOCET_URL;
 
-export const getQRCodeImgServer = async (QRCodeRoomID: string) => {
+export const getQRCodeRoomIsThere = async (QRCodeLoginRoomID: string) => {
     try {
-        const response = await axios.get(`${apiUrl}/api/getQRCodeImgForLogin?roomCode=${QRCodeRoomID}`);
+        const response = await axios.get(`${soketUrl}/api/login/QRCode/RoomIsThere/${QRCodeLoginRoomID}`);
         console.log(response);
         return response.data
     } catch (error) {
@@ -18,11 +18,11 @@ export const getQRCodeImgServer = async (QRCodeRoomID: string) => {
             //console.log(serverMessage);
 
             if (serverMessage.response?.data?.msg != undefined) {
-                console.log(serverMessage.response?.data?.msg);
-                throw new Error(serverMessage.response?.data?.msg);
+                console.log("error:", serverMessage.response?.data?.msg);
+                return {status: false, msg: serverMessage.response?.data?.msg};
             } else {
-                console.log(serverMessage.message);
-                throw new Error(serverMessage.message);
+                // throw new Error(serverMessage.message);
+                return {status: false, msg: serverMessage.message};
             }
         }
     }

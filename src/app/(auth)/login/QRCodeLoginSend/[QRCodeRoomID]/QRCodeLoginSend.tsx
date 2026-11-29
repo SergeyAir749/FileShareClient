@@ -10,11 +10,10 @@ import { useIntl } from 'react-intl';
 import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { io, Socket } from 'socket.io-client';
-import { getQRCodeImgServer } from './actions';
 import { useAppDispatch, useAppSelector } from '@/components/hooks';
 import { setAuth, setUserData } from '@/festures/authSlice';
-import Cookies from 'js-cookie';
 import { Loading } from '@/components/loader';
+import { getQRCodeRoomIsThere } from './actions';
 
 export default function QRCodeLoginSend() {
     const [radius, setRadius] = useState<number>(0);
@@ -23,16 +22,6 @@ export default function QRCodeLoginSend() {
     const [error, setError] = useState('');
 
     const [showLoader, setShowLoader] = useState(true);
-
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
 
     const intl = useIntl();
     const router = useRouter();
@@ -147,22 +136,35 @@ export default function QRCodeLoginSend() {
         }
 
         const QRCodeRoomIsThereFun = async () => {
-            const response = await axios.get(`${soketUrl}/api/login/QRCode/RoomIsThere/${QRCodeLoginRoomID}`);
+            const response = await getQRCodeRoomIsThere(String(QRCodeRoomID));
             console.log(response);
-            const roomIsThereResponse = response.data.RoomIsThere;
 
-            if (roomIsThereResponse) {
-                if (socketRef.current != null) {
-                    socketRef.current.on('returnQRCodeDeviceInfo', async (device: string) => {
-                        console.log(device);
+            if (response.status != false) {
+                const roomIsThereResponse = response.msg.RoomIsThere;
+                if (roomIsThereResponse) {
+                    if (socketRef.current != null) {
+                        socketRef.current.on('returnQRCodeDeviceInfo', async (device: string) => {
+                            console.log(device);
 
-                        setDeviceInfo(device);
-                    });
+                            setDeviceInfo(device);
+                        });
 
-                    socketRef.current.emit('GetQRCodeDeviceInfo', QRCodeLoginRoomID);
+                        socketRef.current.emit('GetQRCodeDeviceInfo', QRCodeLoginRoomID);
+                    }
+                } else {
+                    router.push('/sendfile');
                 }
             } else {
-                router.push('/sendfile');
+                closeLoaderFun();
+                const serverMessage = response.msg;
+                console.log('serverMessage:', serverMessage);
+
+                return setError(
+                    intl.formatMessage({
+                        id: `error.massage.${serverMessage}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                    })
+                );
             }
         };
 
@@ -292,6 +294,8 @@ export default function QRCodeLoginSend() {
                                 <div className={style.inputRadiusLoginSuccessfulSlider}></div>
                             </div>
                         )}
+
+                        <span>{error}</span>
                     </div>
 
                     {showLoader ? (

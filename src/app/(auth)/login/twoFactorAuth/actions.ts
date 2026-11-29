@@ -5,44 +5,6 @@ import { cookies } from 'next/headers';
 
 const apiUrl = process.env.NEXT_PUBLIC_SERVER_API_URL;
 
-export const submitTwoFactorAuthLoginServer = async (userDataLoginParse: object) => {
-    try {
-
-        const cookiesStore = await cookies();
-        const token = cookiesStore.get("token")?.value;
-
-        const response = await axios.post(
-            apiUrl + '/api/login/twoFA/email/verify',
-            userDataLoginParse,
-            {
-                headers: {
-                    authorization: `Bearer ${token}`,
-                    'Content-Type': 'application/json',
-                }
-            }
-        );
-        
-        return response.data
-
-    } catch (error) {
-
-        console.log(error);
-
-        if (axios.isAxiosError(error)) {
-            const serverMessage = error;
-            //console.log(serverMessage);
-
-            if (serverMessage.response?.data?.msg != undefined) {
-                console.log(serverMessage.response?.data?.msg);
-                throw new Error(serverMessage.response?.data?.msg);
-            } else {
-                console.log(serverMessage.message);
-                throw new Error(serverMessage.message);
-            }
-        }
-    }
-};
-
 export const getТewСodeFunServer = async (userDataLoginParse: object) => {
     try {
 
@@ -74,11 +36,11 @@ export const getТewСodeFunServer = async (userDataLoginParse: object) => {
             //console.log(serverMessage);
 
             if (serverMessage.response?.data?.msg != undefined) {
-                console.log(serverMessage.response?.data?.msg);
-                throw new Error(serverMessage.response?.data?.msg);
+                console.log("error:", serverMessage.response?.data?.msg);
+                return {status: false, msg: serverMessage.response?.data?.msg};
             } else {
-                console.log(serverMessage.message);
-                throw new Error(serverMessage.message);
+                // throw new Error(serverMessage.message);
+                return {status: false, msg: serverMessage.message};
             }
         }
     }
@@ -105,11 +67,11 @@ export const submitTwoFactorAuthLoginCancelServer = async (userDataLoginParse: o
             //console.log(serverMessage);
 
             if (serverMessage.response?.data?.msg != undefined) {
-                console.log(serverMessage.response?.data?.msg);
-                throw new Error(serverMessage.response?.data?.msg);
+                console.log("error:", serverMessage.response?.data?.msg);
+                return {status: false, msg: serverMessage.response?.data?.msg};
             } else {
-                console.log(serverMessage.message);
-                throw new Error(serverMessage.message);
+                // throw new Error(serverMessage.message);
+                return {status: false, msg: serverMessage.message};
             }
         }
     }

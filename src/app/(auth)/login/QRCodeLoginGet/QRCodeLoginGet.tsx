@@ -33,12 +33,10 @@ export default function QRCodeLoginGet() {
     const [showLoader, setShowLoader] = useState(true);
 
     useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
+        const isMobile = window.innerWidth < 770;
+
+        if (isMobile == true) {
+            location.pathname = '/login';
         }
     }, []);
 
@@ -103,29 +101,46 @@ export default function QRCodeLoginGet() {
 
                 await setCookieQRCOdeLoginServer(token);
 
-                const getUserDataTime = setTimeout(() => {
-                    const getUserData = async () => {
-                        const response = await axios.get('/api/getUserData', { withCredentials: true });
+                try {
+                    const getUserDataTime = setTimeout(() => {
+                        const getUserData = async () => {
+                            const response = await axios.get('/api/getUserData', { withCredentials: true });
 
-                        console.log(response);
-                        console.log(response.data);
+                            console.log(response);
+                            console.log(response.data);
 
-                        setUserData(response.data);
-                        setIsLogin(true);
+                            setUserData(response.data);
+                            setIsLogin(true);
+                        };
+
+                        getUserData();
+
+                        const timerPushTime = setTimeout(() => {
+                            router.push('/sendfile');
+                        }, 6000);
+
+                        return () => {
+                            clearTimeout(timerPushTime);
+                        };
+                    }, 1000);
+
+                    // 2. Возвращаем функцию очистки
+                    return () => {
+                        clearTimeout(getUserDataTime);
                     };
 
-                    getUserData();
-                }, 1000);
+                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                } catch (error: any) {
+                    const serverMessage = error.response.data.error || error.message;
+                    console.log(error);
 
-                const timerPushTime = setTimeout(() => {
-                    router.push('/sendfile');
-                }, 6000);
-
-                // 2. Возвращаем функцию очистки
-                return () => {
-                    clearTimeout(getUserDataTime);
-                    clearTimeout(timerPushTime);
-                };
+                    setError(
+                        intl.formatMessage({
+                            id: `error.massage.${serverMessage}`,
+                            defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                        })
+                    );
+                }
             });
 
             socketRef.current.on('youQRCodeRoomID', async (youQRCodeRoomID: string) => {
@@ -169,7 +184,18 @@ export default function QRCodeLoginGet() {
             console.log('data:', response.url);
             setQRCodeImgUrl(response.url);
 
-            closeLoaderFun();
+            if (response.status == false) {
+                closeLoaderFun();
+                const serverMessage = response.msg;
+                console.log('serverMessage:', serverMessage);
+
+                return setError(
+                    intl.formatMessage({
+                        id: `error.massage.${serverMessage}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                    })
+                );
+            }
 
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {

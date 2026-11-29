@@ -19,16 +19,6 @@ export default function TwoFactorAuth() {
 
     const [showLoader, setShowLoader] = useState(true);
 
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
     const showLoaderFun = () => {
         setShowLoader(true);
     };
@@ -45,11 +35,10 @@ export default function TwoFactorAuth() {
 
     useEffect(() => {
         const verifyTwoFactorAuthSession = async () => {
-            await new Promise((resolve) => setTimeout(resolve, 3000));
             try {
                 const response = await verifyTwoFactorAuthSessionServer();
 
-                console.log('Response:', response);
+                // console.log('Response:', response);
 
                 if (response.msg != 'noSessions') {
                     const localSession = sessionStorage.getItem('session');
@@ -63,6 +52,10 @@ export default function TwoFactorAuth() {
                         const response = await getStatusTwoFactorAuthServer();
                         console.log('Response:', response);
                         setStatusTwoFactorAuth(response.twoFactorAuthstatus);
+                        await new Promise((resolve) => setTimeout(resolve, 3000));
+                        console.log('3 секунды');
+
+                        closeLoaderFun();
                     }
                 } else {
                     location.pathname = '/account/twoFactorAuth/verification';
@@ -106,7 +99,9 @@ export default function TwoFactorAuth() {
 
                 const response = await submitEnebaltTwoFactorAuthServer(sessionObj);
                 // location.pathname = '/account';
-                console.log('Response:', response);
+                // console.log('Response:', response);
+
+                location.reload();
             } else {
                 location.pathname = '/account/twoFactorAuth/verification';
             }
@@ -181,7 +176,45 @@ export default function TwoFactorAuth() {
 
                     <div className={style.formInputs}>
                         <div className={style.twoFactorAuthInfo}>
-                            {isVerify == true ? (
+                            {statusTwoFactorAuth == true ? (
+                                <div className={style.twoFactorAuthStatusBlock}>
+                                    <div className={style.twoFactorAuthStatusIcon}>
+                                        {isVerify == true ? (
+                                            <img src={'../statusTwoFactorAuthTrue.svg'} alt={'true'} />
+                                        ) : (
+                                            <></>
+                                        )}
+                                    </div>
+
+                                    <div className={style.twoFactorAuthStatusText}>
+                                        {isVerify == true ? (
+                                            <span>{intl.formatMessage({ id: 'twoFactorAuth.status.true' })}</span>
+                                        ) : (
+                                            <></>
+                                        )}
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className={style.twoFactorAuthStatusBlock}>
+                                    <div className={style.twoFactorAuthStatusIcon}>
+                                        {isVerify == true ? (
+                                            <img src={'../statusTwoFactorAuthFalse.svg'} alt={'false'} />
+                                        ) : (
+                                            <></>
+                                        )}
+                                    </div>
+
+                                    <div className={style.twoFactorAuthStatusText}>
+                                        {isVerify == true ? (
+                                            <span>{intl.formatMessage({ id: 'twoFactorAuth.status.false' })}</span>
+                                        ) : (
+                                            <></>
+                                        )}
+                                    </div>
+                                </div>
+                            )}
+
+                            {/* {isVerify == true ? (
                                 <div className={style.twoFactorAuthStatusBlock}>
                                     <div className={style.twoFactorAuthStatusIcon}>
                                         {statusTwoFactorAuth == true ? (
@@ -201,13 +234,35 @@ export default function TwoFactorAuth() {
                                 </div>
                             ) : (
                                 <div></div>
-                            )}
+                            )} */}
                         </div>
                     </div>
 
                     <span className={style.error}>{error}</span>
 
-                    {isVerify == true ? (
+                    <div className={style.formButtons}>
+                        {statusTwoFactorAuth == true ? (
+                            isVerify == true ? (
+                                <button type="submit" className={style.styleButtonSubmitOFF}>
+                                    {intl.formatMessage({ id: 'twoFactorAuth.button.submit.on.false' })}
+                                </button>
+                            ) : (
+                                <></>
+                            )
+                        ) : isVerify == true ? (
+                            <button type="submit" className={style.styleButtonSubmitON}>
+                                {intl.formatMessage({ id: 'twoFactorAuth.button.submit.on.true' })}
+                            </button>
+                        ) : (
+                            <></>
+                        )}
+
+                        <button type="button" onClick={() => buttonBackPage()} className={style.buttonCancel}>
+                            {intl.formatMessage({ id: 'twoFactorAuth.button.cancel' })}
+                        </button>
+                    </div>
+
+                    {/* {isVerify == true ? (
                         <div className={style.formButtons}>
                             {statusTwoFactorAuth == true ? (
                                 <button type="submit" className={style.styleButtonSubmitOFF}>
@@ -225,7 +280,27 @@ export default function TwoFactorAuth() {
                         </div>
                     ) : (
                         <div></div>
-                    )}
+                    )} */}
+
+                    {/* {isVerify == true ? (
+                        <div className={style.formButtons}>
+                            {statusTwoFactorAuth == true ? (
+                                <button type="submit" className={style.styleButtonSubmitOFF}>
+                                    {intl.formatMessage({ id: 'twoFactorAuth.button.submit.on.false' })}
+                                </button>
+                            ) : (
+                                <button type="submit" className={style.styleButtonSubmitON}>
+                                    {intl.formatMessage({ id: 'twoFactorAuth.button.submit.on.true' })}
+                                </button>
+                            )}
+
+                            <button type="button" onClick={() => buttonBackPage()} className={style.buttonCancel}>
+                                {intl.formatMessage({ id: 'twoFactorAuth.button.cancel' })}
+                            </button>
+                        </div>
+                    ) : (
+                        <div></div>
+                    )} */}
                 </div>
 
                 {showLoader ? (

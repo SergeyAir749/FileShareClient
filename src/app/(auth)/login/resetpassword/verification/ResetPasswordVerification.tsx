@@ -35,16 +35,6 @@ export default function ResetPasswordVerification() {
     const intl = useIntl();
 
     useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
-    useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         setEmail(sessionStorage?.getItem('userEmail'));
     }, []);
@@ -122,6 +112,7 @@ export default function ResetPasswordVerification() {
                     code: code,
                     email: email,
                     passwordNew: passwordNew,
+                    passwordNewRepeat: passwordNewRepeat,
                 };
 
                 //console.log(codeObj);
@@ -130,7 +121,7 @@ export default function ResetPasswordVerification() {
                     withCredentials: true,
                     headers: { 'Content-Type': 'application/json' },
                 });
-                //console.log('Response:', response);
+                // console.log('Response:', response);
                 sessionStorage.removeItem('userEmail');
 
                 // localStorage.setItem('token', response.data.token);
@@ -142,9 +133,9 @@ export default function ResetPasswordVerification() {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             closeLoaderFun();
-            console.log(error.message);
+            console.log(error);
 
-            const serverMessage = error.message;
+            const serverMessage = error.response.data.error || error.message;
 
             setError(
                 intl.formatMessage({
@@ -172,6 +163,19 @@ export default function ResetPasswordVerification() {
                 };
 
                 const response = await submitResetPasswordUserGetТewСodeServer(userData);
+
+                if (response.status == false) {
+                    closeLoaderFun();
+                    const serverMessage = response.msg;
+                    console.log('serverMessage:', serverMessage);
+
+                    return setError(
+                        intl.formatMessage({
+                            id: `error.massage.${serverMessage}`,
+                            defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                        })
+                    );
+                }
             }
 
             //console.log('Response:', response);

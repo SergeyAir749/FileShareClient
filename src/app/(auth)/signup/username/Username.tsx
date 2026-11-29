@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useIntl } from 'react-intl';
 import axios from 'axios';
 import Link from 'next/link';
-import { isGuestFunServer, isUserInDBServer, signUpServer } from './actions';
+import { isGuestFunServer, isUserInDBServer } from './actions';
 import Cookies from 'js-cookie';
 import { Loading } from '@/components/loader';
 
@@ -32,24 +32,26 @@ export default function SignupUserName() {
     const apiUrl = process.env.NEXT_PUBLIC_SERVER_API_URL;
 
     useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
-    useEffect(() => {
         const isGuestFun = async () => {
             try {
                 const response = await isGuestFunServer();
 
-                if (response.isGuest == true) {
-                    setIsGuest(true);
+                if (response.status == false) {
+                    const serverMessage = response.msg;
+                    console.log('serverMessage:', serverMessage);
+
+                    return setError(
+                        intl.formatMessage({
+                            id: `error.massage.${serverMessage}`,
+                            defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                        })
+                    );
                 } else {
-                    setIsGuest(false);
+                    if (response.isGuest == true) {
+                        setIsGuest(true);
+                    } else {
+                        setIsGuest(false);
+                    }
                 }
 
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -114,13 +116,25 @@ export default function SignupUserName() {
 
             if (errorValidation == '') {
                 if (isGuest == false) {
-                    // const response = await signUpServer(userData);
                     const response = await axios.post('/api/signup', userDataObject, { withCredentials: true });
                     router.push('/signup/email/verification');
                 } else {
                     const response = await isUserInDBServer(userDataObject);
-                    sessionStorage?.setItem('signUpUserData', JSON.stringify(userDataObject));
-                    router.push('/signup/whatyouwanttochoose');
+
+                    if (response.status == false) {
+                        const serverMessage = response.msg;
+                        console.log('serverMessage:', serverMessage);
+
+                        return setError(
+                            intl.formatMessage({
+                                id: `error.massage.${serverMessage}`,
+                                defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                            })
+                        );
+                    } else {
+                        sessionStorage?.setItem('signUpUserData', JSON.stringify(userDataObject));
+                        router.push('/signup/whatyouwanttochoose');
+                    }
                 }
             } else {
                 closeLoaderFun();

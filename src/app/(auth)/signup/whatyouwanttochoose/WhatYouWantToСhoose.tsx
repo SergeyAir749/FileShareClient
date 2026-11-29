@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useIntl } from 'react-intl';
 import axios from 'axios';
 import Link from 'next/link';
-import { signUpServer, submitUpdateGuesOnUserFunServer } from './actions';
+import { submitUpdateGuesOnUserFunServer } from './actions';
 import { Loading } from '@/components/loader';
 
 export default function WhatYouWantToСhoose() {
@@ -20,16 +20,6 @@ export default function WhatYouWantToСhoose() {
     const intl = useIntl();
 
     const apiUrl = process.env.NEXT_PUBLIC_SERVER_API_URL;
-
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
 
     useEffect(() => {
         const signUpUserData = sessionStorage?.getItem('signUpUserData');
@@ -90,9 +80,20 @@ export default function WhatYouWantToСhoose() {
             if (signUpUserDataParse != null) {
                 const response = await submitUpdateGuesOnUserFunServer(signUpUserDataParse);
 
-                sessionStorage.removeItem('signUpUserData');
+                if (response.status == false) {
+                    const serverMessage = response.msg;
+                    console.log('serverMessage:', serverMessage);
 
-                router.push('/signup/email/verification');
+                    return setError(
+                        intl.formatMessage({
+                            id: `error.massage.${serverMessage}`,
+                            defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                        })
+                    );
+                } else {
+                    sessionStorage.removeItem('signUpUserData');
+                    router.push('/signup/email/verification');
+                }
             }
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {

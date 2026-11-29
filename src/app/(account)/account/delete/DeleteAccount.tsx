@@ -3,7 +3,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import style from '@/style/delete.account.module.css';
 import { useRouter } from 'next/navigation';
-import axios from 'axios';
 import { useIntl } from 'react-intl';
 import { submitAccountDeleteServer, verifyAccountDeleteSessionServer } from './actions';
 import { Loading } from '@/components/loader';
@@ -13,16 +12,6 @@ export default function DeleteAccount() {
     const [error, setError] = useState('');
 
     const [showLoader, setShowLoader] = useState(true);
-
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
 
     const showLoaderFun = () => {
         setShowLoader(true);
@@ -36,14 +25,12 @@ export default function DeleteAccount() {
 
     const intl = useIntl();
 
-    const apiUrl = process.env.NEXT_PUBLIC_SERVER_API_URL;
-
     useEffect(() => {
         const verifyAccountDeleteSession = async () => {
             try {
                 const response = await verifyAccountDeleteSessionServer();
 
-                console.log(response);
+                // console.log(response);
 
                 if (response.msg != 'noSessions') {
                     const localSession = sessionStorage.getItem('session');

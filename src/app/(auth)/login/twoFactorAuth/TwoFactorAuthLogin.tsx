@@ -5,7 +5,7 @@ import style from '@/style/login.twoFactorAuth.verify.module.css';
 import { useRouter } from 'next/navigation';
 import { useIntl } from 'react-intl';
 import axios from 'axios';
-import { submitTwoFactorAuthLoginServer, getТewСodeFunServer, submitTwoFactorAuthLoginCancelServer } from './actions';
+import { getТewСodeFunServer, submitTwoFactorAuthLoginCancelServer } from './actions';
 import { Loading } from '@/components/loader';
 
 interface UserDataLogin {
@@ -23,16 +23,6 @@ export default function TwoFactorAuthLogin() {
     const intl = useIntl();
 
     const router = useRouter();
-
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
 
     const showLoaderFun = () => {
         setShowLoader(true);
@@ -108,6 +98,18 @@ export default function TwoFactorAuthLogin() {
             }
 
             const response = await getТewСodeFunServer(userDataLoginParse);
+
+            if (response.status == false) {
+                const serverMessage = response.msg;
+                console.log('serverMessage:', serverMessage);
+
+                return setError(
+                    intl.formatMessage({
+                        id: `error.massage.${serverMessage}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                    })
+                );
+            }
 
             setMessage(intl.formatMessage({ id: 'twoFactorAuthLogin.message.getNewCode' }));
             closeNewEmailCodLoaderFun();

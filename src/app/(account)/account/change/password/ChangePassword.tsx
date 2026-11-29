@@ -28,16 +28,6 @@ export default function ChangePassword() {
 
     const apiUrl = process.env.NEXT_PUBLIC_SERVER_API_URL;
 
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
     const showLoaderFun = () => {
         setShowLoader(true);
     };
@@ -125,6 +115,7 @@ export default function ChangePassword() {
                 //console.log(userUpData);
 
                 const response = await submitChangeUserPasswordServer(userUpData);
+                // console.log('Response:', response);
 
                 if (response.status == false) {
                     closeLoaderFun();
@@ -137,13 +128,10 @@ export default function ChangePassword() {
                             defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
                         })
                     );
+                } else {
+                    location.pathname = '/account';
                 }
 
-                console.log('Response:', response);
-
-                router.push('/sendfile');
-
-                location.pathname = '/account';
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
             } catch (error: any) {
                 closeLoaderFun();

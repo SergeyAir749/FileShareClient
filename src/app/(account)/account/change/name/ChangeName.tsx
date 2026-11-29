@@ -27,16 +27,6 @@ export default function ChangeName() {
 
     const router = useRouter();
 
-    useEffect(() => {
-        if (document.readyState === 'complete') {
-            setShowLoader(false);
-            return;
-        } else {
-            setShowLoader(true);
-            return;
-        }
-    }, []);
-
     const showLoaderFun = () => {
         setShowLoader(true);
     };
@@ -74,10 +64,22 @@ export default function ChangeName() {
             //console.log(userUpData);
 
             const response = await submitChangeUserNameServer(userDataObject);
-
             //console.log('Response:', response);
 
-            location.pathname = '/account';
+            if (response.status == false) {
+                const serverMessage = response.msg;
+                console.log('serverMessage:', serverMessage);
+
+                return setError(
+                    intl.formatMessage({
+                        id: `error.massage.${serverMessage}`,
+                        defaultMessage: intl.formatMessage({ id: 'error.massage.unknown' }) + serverMessage,
+                    })
+                );
+            } else {
+                location.pathname = '/account';
+            }
+
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             closeLoaderFun();

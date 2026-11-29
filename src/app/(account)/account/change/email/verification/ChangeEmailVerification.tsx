@@ -15,7 +15,7 @@ export default function ChangeEmailVerification() {
     const [message, setMessage] = useState('');
     const [error, setError] = useState('');
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
     const [newEmailCodLoader, setNewEmailCodLoader] = useState(false);
 
     const router = useRouter();

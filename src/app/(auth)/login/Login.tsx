@@ -19,7 +19,7 @@ export default function Login() {
 
     const intl = useIntl();
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
 
     const [showPasswordStatus, setShowPasswordStatus] = useState('password');
 

@@ -17,7 +17,7 @@ export default function TwoFactorAuth() {
     const [statusTwoFactorAuth, setStatusTwoFactorAuth] = useState(false);
     const [error, setError] = useState('');
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
 
     const showLoaderFun = () => {
         setShowLoader(true);

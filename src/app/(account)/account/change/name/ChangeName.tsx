@@ -19,7 +19,7 @@ export default function ChangeName() {
     const [surname, setSurname] = useState('');
     const [error, setError] = useState('');
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
 
     const apiUrl = process.env.NEXT_PUBLIC_SERVER_API_URL;
 

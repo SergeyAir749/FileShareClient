@@ -15,7 +15,7 @@ export default function ChangeEmail() {
     const [email, setEmail] = useState('');
     const [error, setError] = useState('');
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
 
     const emailRegexp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 

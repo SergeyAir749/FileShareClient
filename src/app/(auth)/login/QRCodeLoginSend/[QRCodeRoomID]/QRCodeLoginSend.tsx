@@ -21,7 +21,7 @@ export default function QRCodeLoginSend() {
     const [QRCodeRoomID, setQRCodeRoomID] = useState<string | string[]>('');
     const [error, setError] = useState('');
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
 
     const intl = useIntl();
     const router = useRouter();

@@ -18,7 +18,7 @@ export default function ChangePassword() {
     const [showNewPasswordStatus, setShowNewPasswordStatus] = useState('password');
     const [showRepeatNewPasswordStatus, setShowRepeatNewPasswordStatus] = useState('password');
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
 
     const passwordRegexp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 

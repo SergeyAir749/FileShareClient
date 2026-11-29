@@ -13,7 +13,7 @@ export default function DeleteAccountVerification() {
     const [showPasswordStatus, setShowPasswordStatus] = useState('password');
     const [error, setError] = useState('');
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
 
     // const passwordRegexp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 

@@ -30,7 +30,7 @@ export default function QRCodeLoginGet() {
     const [userData, setUserData] = useState<recipientDetailsData>();
     const [error, setError] = useState('');
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
 
     useEffect(() => {
         const isMobile = window.innerWidth < 770;

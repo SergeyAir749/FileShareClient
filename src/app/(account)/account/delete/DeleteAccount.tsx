@@ -11,7 +11,7 @@ export default function DeleteAccount() {
     const [isVerify, setIsVerify] = useState(false);
     const [error, setError] = useState('');
 
-    const [showLoader, setShowLoader] = useState(true);
+    const [showLoader, setShowLoader] = useState(false);
 
     const showLoaderFun = () => {
         setShowLoader(true);

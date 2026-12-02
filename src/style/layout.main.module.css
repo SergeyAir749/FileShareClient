@@ -1,4 +1,8 @@
-.content {
-    width: 100%;
-    height: 100vh;
+.htmlStyle {
+    scrollbar-color: #898989 var(--color-bg); /* Цвет ползунка и дорожки */
+}
+
+.bodyStyle {
+    scrollbar-color: #898989 var(--color-bg); /* Цвет ползунка и дорожки */
+    background-color: var(--color-bg);
 }

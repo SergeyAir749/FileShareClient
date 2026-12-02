@@ -778,8 +778,7 @@ export default function Getfile() {
                                             </option>
                                         </select>
 
-                                        <input
-                                            type="text"
+                                        <textarea
                                             className={style.inputFiltersText}
                                             value={filters.sentToUser}
                                             onChange={(e) => setFilters({ ...filters, sentToUser: e.target.value })}
@@ -787,7 +786,7 @@ export default function Getfile() {
                                             placeholder={intl.formatMessage({
                                                 id: 'filtersFilePop.selectOptionfilters.sentToUserNames',
                                             })}
-                                        />
+                                        ></textarea>
                                     </div>
                                 </div>
                             </div>

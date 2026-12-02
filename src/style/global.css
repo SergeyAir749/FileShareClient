@@ -144,6 +144,7 @@
     /* --color-black-transparent-pop-up-background: rgb(0, 0, 0, / 50%); */
 
     --color-gray-700-70: rgb(230 230 230 / 70%);
+    --color-gray-500-60: rgba(255, 255, 255, 0.6);
     --color-black-transparent-45: rgb(0 0 0 / 45%);
     --color-file-cart-bg: rgb(255, 255, 255);
 

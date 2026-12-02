@@ -374,32 +374,16 @@ export default function Account() {
                         <div className={style.accountSetting}>
                             <div className={style.links}>
                                 {linkList.map((item, index) =>
-                                    index != linkList.length - 1 && item.link != 'account/delete/verification' ? (
-                                        <Link key={index} className={style.link} href={item.link}>
-                                            {item.text}
-                                        </Link>
-                                    ) : index != linkList.length - 1 && item.link == 'account/delete/verification' ? (
+                                    index == linkList.length - 1 && item.link != 'account/delete/' ? (
                                         <Link
                                             key={index}
-                                            className={`${style.colorRed} ${style.link}`}
-                                            href={item.link}
-                                        >
-                                            {item.text}
-                                        </Link>
-                                    ) : index == linkList.length - 1 && item.link == 'account/delete/verification' ? (
-                                        <Link
-                                            key={index}
-                                            className={`${style.linkNoBorder} ${style.colorRed} ${style.link}`}
+                                            className={`${style.colorRed} ${style.linkNoBorder} ${style.link}`}
                                             href={item.link}
                                         >
                                             {item.text}
                                         </Link>
                                     ) : (
-                                        <Link
-                                            key={index}
-                                            className={`${style.linkNoBorder} ${style.link}`}
-                                            href={item.link}
-                                        >
+                                        <Link key={index} className={style.link} href={item.link}>
                                             {item.text}
                                         </Link>
                                     )

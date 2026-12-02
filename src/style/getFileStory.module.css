@@ -305,6 +305,7 @@
 }
 
 .fileAdditionallyMenuPopUpShow {
+    z-index: 9998;
     opacity: 1;
     visibility: visible;
 }

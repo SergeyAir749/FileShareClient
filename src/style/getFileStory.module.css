@@ -310,9 +310,11 @@
 }
 
 .closeBackgroundAdditionallyMenu {
-    position: absolute;
+    position: fixed;
     width: 100%;
     height: 100vh;
+    opacity: 0;
+    top: 0;
 
     opacity: 0;
     visibility: hidden;
@@ -320,7 +322,7 @@
 }
 
 .closeBackgroundAdditionallyMenuShow {
-    z-index: 9999;
+    z-index: 9997;
     opacity: 1;
     visibility: visible;
 }

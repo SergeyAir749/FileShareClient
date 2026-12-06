@@ -13,8 +13,8 @@ export const LoaderUserData = () => {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
         >
-            <circle cx="100" cy="100" r="94" stroke="#21487A" stroke-width="6" />
-            <circle className="animation" cx="100" cy="100" r="94" stroke="#C7E6FF" stroke-width="6" />
+            <circle cx="100" cy="100" r="94" stroke="var(--color-blue-900)" stroke-width="6" />
+            <circle className="animation" cx="100" cy="100" r="94" stroke="var(--color-blue-300)" stroke-width="6" />
 
             <style
                 dangerouslySetInnerHTML={{

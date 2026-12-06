@@ -6,7 +6,10 @@ const soketUrl = process.env.NEXT_PUBLIC_SERVER_SOCET_URL;
 
 export const getQRCodeRoomIsThere = async (QRCodeLoginRoomID: string) => {
     try {
+        console.log('QRCodeLoginRoomID:', QRCodeLoginRoomID);
+        
         const response = await axios.get(`${soketUrl}/api/login/QRCode/RoomIsThere/${QRCodeLoginRoomID}`);
+        
         console.log(response);
         return response.data
     } catch (error) {

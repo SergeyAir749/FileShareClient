@@ -106,9 +106,9 @@ export default function SignupUserName() {
                 userDataObject = JSON.parse(userDataString);
 
                 if (surname != '') {
-                    userDataObject['username'] = `${name} ${surname}`;
+                    userDataObject['username'] = `${name.trim()} ${surname.trim()}`;
                 } else {
-                    userDataObject['username'] = `${name}`;
+                    userDataObject['username'] = `${name.trim()}`;
                 }
             } else {
                 router.push('/signup');

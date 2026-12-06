@@ -32,13 +32,13 @@ export default function QRCodeLoginGet() {
 
     const [showLoader, setShowLoader] = useState(false);
 
-    useEffect(() => {
-        const isMobile = window.innerWidth < 770;
+    // useEffect(() => {
+    //     const isMobile = window.innerWidth < 770;
 
-        if (isMobile == true) {
-            location.pathname = '/login';
-        }
-    }, []);
+    //     if (isMobile == true) {
+    //         location.pathname = '/login';
+    //     }
+    // }, []);
 
     const QRCodeImgRef = useRef(null);
 
@@ -90,14 +90,14 @@ export default function QRCodeLoginGet() {
             socketRef.current.on('QRCodeUserTokenLoginSuccessful', async (token: string) => {
                 console.log(token);
 
-                // const isProduction = process.env.NEXT_PUBLIC_COOKIE_SECURE === 'production';
+                const isProduction = process.env.NEXT_PUBLIC_COOKIE_SECURE === 'production';
 
-                // Cookies.set('token', token, {
-                //     expires: 30,
-                //     path: '/',
-                //     secure: isProduction,
-                //     sameSite: 'lax',
-                // });
+                Cookies.set('token', token, {
+                    expires: 30,
+                    path: '/',
+                    secure: isProduction,
+                    sameSite: 'lax',
+                });
 
                 await setCookieQRCOdeLoginServer(token);
 

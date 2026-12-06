@@ -304,6 +304,32 @@
 
 
 
+.LinkToHomeBlock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 10px;
+}
+
+.LinkToHome {
+    color: var(--color-blue-300);
+    font-size: 16px;
+    text-decoration: none;
+    transition: 0.2s all ;
+}
+
+.LinkToHome:hover {
+    color: var(--color-blue-400);
+}
+
+.LinkToHome:active {
+    color: var(--color-blue-300);
+}
+
+
+
+
+
 
 
 

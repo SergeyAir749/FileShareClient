@@ -276,21 +276,29 @@ export default function QRCodeLoginSend() {
                                 onChange={(e) => setRadiusLoginFun(Number(e.target.value))}
                             />
                         ) : (
-                            <div className={style.inputRadiusLoginSuccessful}>
-                                <div></div>
+                            <>
+                                <div className={style.inputRadiusLoginSuccessful}>
+                                    <div></div>
 
-                                <div className={style.inputRadiusLoginSuccessfulInfo}>
-                                    <span>
-                                        {intl.formatMessage({ id: 'QRCodeLoginSend.inputRadiusLoginSuccessful.text' })}
-                                    </span>
+                                    <div className={style.inputRadiusLoginSuccessfulInfo}>
+                                        <span>
+                                            {intl.formatMessage({
+                                                id: 'QRCodeLoginSend.inputRadiusLoginSuccessful.text',
+                                            })}
+                                        </span>
+                                    </div>
+
+                                    <div className={style.inputRadiusLoginSuccessfulSlider}></div>
                                 </div>
 
-                                <div className={style.inputRadiusLoginSuccessfulSlider}></div>
-
-                                <Link className={style.buttonLink} href="/sendfile">
-                                    На главную
-                                </Link>
-                            </div>
+                                <div className={style.LinkToHomeBlock}>
+                                    <Link className={style.LinkToHome} href="/sendfile">
+                                        {intl.formatMessage({
+                                            id: 'QRCodeLoginSend.LinkToHome',
+                                        })}
+                                    </Link>
+                                </div>
+                            </>
                         )}
 
                         <span>{error}</span>

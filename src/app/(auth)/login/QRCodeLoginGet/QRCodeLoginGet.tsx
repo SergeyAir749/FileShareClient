@@ -73,7 +73,7 @@ export default function QRCodeLoginGet() {
             socketRef.current = io(`${soketUrl}/`);
         }
 
-        console.log('socketRef.current: ', socketRef.current);
+        //console.log('socketRef.current: ', socketRef.current);
 
         return () => {
             if (socketRef.current != null) {
@@ -81,14 +81,14 @@ export default function QRCodeLoginGet() {
                 socketRef.current = null;
             }
 
-            console.log('return socketRef.current: ', socketRef.current);
+            //console.log('return socketRef.current: ', socketRef.current);
         };
     }, []);
 
     useEffect(() => {
         if (socketRef.current != null) {
             socketRef.current.on('QRCodeUserTokenLoginSuccessful', async (token: string) => {
-                console.log(token);
+                //console.log(token);
 
                 const isProduction = process.env.NEXT_PUBLIC_COOKIE_SECURE === 'production';
 
@@ -106,8 +106,8 @@ export default function QRCodeLoginGet() {
                         const getUserData = async () => {
                             const response = await axios.get('/api/getUserData', { withCredentials: true });
 
-                            console.log(response);
-                            console.log(response.data);
+                            //console.log(response);
+                            //console.log(response.data);
 
                             setUserData(response.data);
                             setIsLogin(true);
@@ -132,7 +132,7 @@ export default function QRCodeLoginGet() {
                     // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 } catch (error: any) {
                     const serverMessage = error.response.data.error || error.message;
-                    console.log(error);
+                    //console.log(error);
 
                     setError(
                         intl.formatMessage({
@@ -144,11 +144,11 @@ export default function QRCodeLoginGet() {
             });
 
             socketRef.current.on('youQRCodeRoomID', async (youQRCodeRoomID: string) => {
-                console.log(youQRCodeRoomID);
+                //console.log(youQRCodeRoomID);
                 setQRCodeRoomID(youQRCodeRoomID);
 
                 getQRCodeImgFun(youQRCodeRoomID);
-                console.log(QRCodeRoomID);
+                //console.log(QRCodeRoomID);
             });
 
             const userAgentString = navigator.userAgent;
@@ -171,23 +171,23 @@ export default function QRCodeLoginGet() {
             }
 
             socketRef.current.emit('QRCodeRoomIDGet', device);
-            // console.log('wsfc3');
+            // //console.log('wsfc3');
         }
     }, []);
 
     const getQRCodeImgFun = async (code: string) => {
         try {
             const text = `${window?.location?.origin}/login/QRCodeLoginSend/${code}`;
-            console.log(text);
+            //console.log(text);
 
             const response = await getQRCodeImgServer(text);
-            console.log('data:', response.url);
+            //console.log('data:', response.url);
             setQRCodeImgUrl(response.url);
 
             if (response.status == false) {
                 closeLoaderFun();
                 const serverMessage = response.msg;
-                console.log('serverMessage:', serverMessage);
+                //console.log('serverMessage:', serverMessage);
 
                 return setError(
                     intl.formatMessage({
@@ -200,10 +200,10 @@ export default function QRCodeLoginGet() {
             // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
             closeLoaderFun();
-            console.log(error);
+            //console.log(error);
 
             const serverMessage = error.response.data.error || error.message;
-            console.log(serverMessage);
+            //console.log(serverMessage);
 
             setError(
                 intl.formatMessage({
